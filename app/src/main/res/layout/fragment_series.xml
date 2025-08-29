@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    tools:context=".SeriesFragment">
+
+    <TextView
+        android:id="@+id/titletext"
+        android:layout_width="350dp"
+        android:layout_height="50dp"
+        android:text="HERRAMIENTA PARA ACTIVAR CHIPS POR \n CANTIDAD"
+        android:textAlignment="center"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintVertical_bias="0.08"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:textSize="15sp"
+        android:textColor="@color/azul1"
+        android:textStyle="bold" />
+
+    <EditText
+        android:id="@+id/edtPDA"
+        android:layout_width="245dp"
+        android:layout_height="45dp"
+        android:hint="Código de Activación"
+        android:inputType="number"
+        android:maxLength="5"
+        android:textColor="@color/azul1"
+        android:backgroundTint="@color/Hint"
+        android:textColorHint="@color/Hint"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintVertical_bias="0.05"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintTop_toBottomOf="@id/titletext"/>
+
+    <EditText
+        android:id="@+id/edtPIN"
+        android:layout_width="245dp"
+        android:layout_height="45dp"
+        android:hint="Pin Código Activación"
+        android:inputType="number"
+        android:maxLength="5"
+        android:textColor="@color/azul1"
+        android:textColorHint="@color/Hint"
+        android:backgroundTint="@color/Hint"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintVertical_bias="0.05"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintTop_toBottomOf="@id/edtPDA"
+        />
+
+    <EditText
+        android:id="@+id/simSerieIni"
+        android:layout_width="220dp"
+        android:layout_height="45dp"
+        android:backgroundTint="@color/Hint"
+        android:editable="false"
+        android:enabled="false"
+        android:hint="Escanee el ICCID Inicial"
+        android:inputType="number"
+        android:maxLength="19"
+        android:textAlignment="center"
+        android:textColor="@color/azul1"
+        android:textColorHint="@color/Hint"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/btscansimini"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/edtPIN"
+        app:layout_constraintVertical_bias="0.09" />
+
+    <EditText
+        android:id="@+id/iccidFin"
+        android:layout_width="220dp"
+        android:layout_height="45dp"
+        android:backgroundTint="@color/Hint"
+        android:clickable="false"
+        android:enabled="false"
+        android:hint="Escanee el ICCID Final"
+        android:inputType="number"
+        android:maxLength="19"
+        android:textAlignment="center"
+        android:textColor="@color/azul1"
+        android:textColorHint="@color/Hint"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/btscansimfin"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/simSerieIni"
+        app:layout_constraintVertical_bias="0.05" />
+
+    <ImageButton
+        android:id="@+id/btscansimini"
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        android:background="@color/azul3"
+        android:src="@drawable/ic_baseline_qr_code_24"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintHorizontal_bias="0.3"
+        app:layout_constraintVertical_bias="0.08"
+        app:layout_constraintTop_toBottomOf="@id/edtPIN"
+        app:layout_constraintStart_toEndOf="@id/simSerieIni"/>
+    <ImageButton
+        android:id="@+id/btscansimfin"
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        android:background="@color/azul3"
+        android:src="@drawable/ic_baseline_qr_code_24"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintVertical_bias="0.09"
+        app:layout_constraintHorizontal_bias="0.66"
+        app:layout_constraintTop_toBottomOf="@id/btscansimini"
+        app:layout_constraintStart_toEndOf="@id/iccidFin"
+
+
+        />
+
+    <Button
+        android:id="@+id/btgenerar"
+        android:layout_width="125dp"
+        android:layout_height="50dp"
+        android:text="Generar Series"
+        android:textColor="@color/amarillo"
+        android:textStyle="bold"
+        android:textSize="10sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/limpiarcampos"
+        app:layout_constraintVertical_bias="0.09"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintTop_toBottomOf="@id/iccidFin"/>
+
+    <Button
+        android:id="@+id/limpiarcampos"
+        android:layout_width="125dp"
+        android:layout_height="50dp"
+        android:text="Limpiar"
+        android:textColor="@color/white"
+        android:textSize="15sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toEndOf="@id/btgenerar"
+        app:layout_constraintTop_toBottomOf="@id/iccidFin"
+        app:layout_constraintVertical_bias="0.09"/>
+
+    <Button
+        android:id="@+id/btactivar"
+        android:layout_width="125dp"
+        android:layout_height="50dp"
+        android:text="Activar SIMs"
+        android:textColor="@color/amarillo"
+        android:textStyle="bold"
+        android:textSize="10sp"
+        android:clickable="false"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintHorizontal_bias="0.85"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintVertical_bias="0.99"
+        app:layout_constraintTop_toBottomOf="@id/limpiarcampos"/>
+
+    <TextView
+        android:id="@+id/IccidGenerados"
+        android:layout_width="200dp"
+        android:layout_height="180dp"
+        android:textSize="10sp"
+        android:textColor="@color/black"
+        android:scrollbars="vertical"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintHorizontal_bias="0.25"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintVertical_bias="0.21"
+        app:layout_constraintTop_toBottomOf="@id/btgenerar"/>
+    <Spinner
+        android:id="@+id/spinner_sim"
+        android:layout_width="80dp"
+        android:layout_height="50dp"
+        android:backgroundTint="@color/Hint"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintHorizontal_bias="0.19"
+        app:layout_constraintVertical_bias="0.29"
+        app:layout_constraintTop_toBottomOf="@id/limpiarcampos"
+        app:layout_constraintStart_toEndOf="@id/IccidGenerados"/>
+
+    <TextView
+        android:id="@+id/textView3"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Cantidad \n de SIM"
+        android:textColor="@color/black"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintVertical_bias="0.12"
+        app:layout_constraintHorizontal_bias="0.2"
+        app:layout_constraintStart_toEndOf="@id/IccidGenerados"
+        app:layout_constraintTop_toBottomOf="@id/limpiarcampos"
+         />
+
+    <TextView
+        android:id="@+id/icc_fin_valida"
+        android:layout_width="50dp"
+        android:layout_height="10dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.3"
+        app:layout_constraintStart_toEndOf="@id/IccidGenerados"
+        app:layout_constraintTop_toBottomOf="@id/limpiarcampos"
+        app:layout_constraintVertical_bias="0.60" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

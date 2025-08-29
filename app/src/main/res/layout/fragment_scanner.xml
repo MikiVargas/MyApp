@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ScannerFragment">
+
+    <TextView
+        android:id="@+id/titletext"
+        android:layout_width="350dp"
+        android:layout_height="30dp"
+        android:text="Escaner para Activación Chips Tigo"
+        android:textAlignment="center"
+        android:textColor="@color/azul1"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5   "
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.08" />
+
+    <EditText
+        android:id="@+id/edit_CodPDA"
+        android:layout_width="245dp"
+        android:layout_height="45dp"
+        android:hint="Código de Activación"
+        android:textColorHint="@color/Hint"
+        android:inputType="number"
+        android:textColor="@color/azul1"
+        android:maxLength="5"
+        android:backgroundTint="@color/Hint"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/titletext"
+        app:layout_constraintVertical_bias="0.20"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"/>
+
+    <EditText
+        android:id="@+id/edit_pinpda"
+        android:layout_width="245dp"
+        android:layout_height="45dp"
+        android:hint="Pin Código de Activación"
+        android:inputType="number"
+        android:backgroundTint="@color/Hint"
+        android:textColor="@color/azul1"
+        android:textColorHint="@color/Hint"
+        android:maxLength="5"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintVertical_bias="0.035"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintTop_toBottomOf="@id/edit_CodPDA"/>
+
+    <EditText
+        android:id="@+id/edit_serie_iccid"
+        android:layout_width="180dp"
+        android:layout_height="45dp"
+        android:hint="Serie ICCID"
+        android:inputType="number"
+        android:backgroundTint="@color/Hint"
+        android:textColor="@color/azul1"
+        android:textColorHint="@color/Hint"
+        android:textAlignment="center"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintVertical_bias="0.25"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintTop_toBottomOf="@id/edit_pinpda"/>
+
+    <Button
+        android:id="@+id/btn_scan"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Escanear Simcard"
+        android:textColor="@color/white"
+        android:textSize="8sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/edit_serie_iccid"
+        app:layout_constraintVertical_bias="0.50"
+        app:layout_constraintEnd_toStartOf="@id/btn_enviarsms"/>
+
+    <Button
+        android:id="@+id/btn_enviarsms"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Activar Simcard"
+        android:textColor="@color/amarillo"
+        android:textSize="8sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/edit_serie_iccid"
+        app:layout_constraintStart_toEndOf="@id/btn_scan"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
